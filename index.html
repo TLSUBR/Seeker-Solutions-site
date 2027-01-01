@@ -299,7 +299,7 @@ footer a:hover{color:var(--gold)}
 <section class="section alt contact" id="contact">
   <div class="inner">
     <h2>Let’s have a <em>real conversation</em></h2>
-    <p class="lead">Share what you’re working on or working through. Every message is read by a person and answered within a day.</p>
+    <p class="lead">Share what you’re working on or working through. Every message is read by a person and answered within two business days.</p>
     <form class="f" id="contact-form" data-form data-subscribe="inquiry">
       <div class="row"><label for="name">Name</label><input id="name" name="name" required></div>
       <div class="row"><label for="email">Email</label><input id="email" type="email" name="email" required></div>
@@ -382,7 +382,7 @@ var SEATS_SPONSORED = 0, SEATS_GIVEN = 0; // update these by hand; the count sho
       if(FORM_ENDPOINT){
         m.textContent='Sending…';
         fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-          .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0;f.reset();m.textContent=f.getAttribute('data-thanks')||'Thank you. You’re on the list, and any message gets an answer within a day.'})})
+          .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0;f.reset();m.textContent=f.getAttribute('data-thanks')||'Thank you. You’re on the list, and any message gets an answer within two business days.'})})
           .catch(fallback);
       }else{fallback()}
     });
@@ -404,7 +404,7 @@ var SEATS_SPONSORED = 0, SEATS_GIVEN = 0; // update these by hand; the count sho
   var R={
    0:{t:"The ground has shifted",tag:"Where you are: unmoored",
       p:["Something that held your life together has loosened, whether it was a role, an identity, a belief, or a sense of what comes next. That can feel disorienting, and it is also a very common place to be at a threshold.","The most useful move here is usually not to decide anything yet. It is to steady yourself first: simple daily practices, honest conversation, and permission to not have the answer."],
-      n:"A good first step is a conversation to find your footing. The Seeker’s Path Intensive is built for exactly this kind of moment, and there is no rush.",i:"Seeker’s Path Intensive"},
+      n:"Start small. The first two workbook modules are free, and you can also ask for a free first conversation. If you later want more support, the Seeker’s Path Intensive is there, and there is no rush.",i:"Just exploring",free:1},
    1:{t:"The old story no longer fits",tag:"Where you are: questioning",
       p:["You can feel that the story you’ve been living on has run its course, and you are starting to ask what is actually true for you. That questioning is the real beginning of change, even when it is uncomfortable.","What helps most here is a place to ask honest questions without being pushed toward a quick answer, and a guide who has been in similar territory."],
       n:"The Seeker’s Path Intensive is designed for a specific question you are living with. The Seeker’s Path Workbook offers a slower, self-paced version.",i:"Seeker’s Path Intensive"},
@@ -436,7 +436,7 @@ var SEATS_SPONSORED = 0, SEATS_GIVEN = 0; // update these by hand; the count sho
     var h='<div class="res"><p class="tag">'+r.tag+'</p><h3 id="qt" tabindex="-1">'+r.t+'</h3>';
     r.p.forEach(function(x){h+='<p>'+x+'</p>'});
     h+='<div class="next"><strong>A suggested next step</strong>'+r.n+'</div>';
-    h+='<a class="btn" href="'+(r.i==='AI Audit'?'#audit':'#clarity')+'">See the '+(r.i==='AI Audit'?'AI Audit':'Seeker’s Path Intensive')+'</a> <a class="btn ghost" href="#contact" data-pick="'+r.i+'">Or just talk it through</a>';
+    h+=(r.free?'<a class="btn" href="https://fractalphantom.gumroad.com/l/seekers-path-sampler">Read two modules free</a>':'<a class="btn" href="'+(r.i==='AI Audit'?'#audit':'#clarity')+'">See the '+(r.i==='AI Audit'?'AI Audit':'Seeker’s Path Intensive')+'</a>')+' <a class="btn ghost" href="#contact" data-pick="'+r.i+'">'+(r.free?'Ask for a free first conversation':'Or just talk it through')+'</a>';
     h+='<form class="inline" style="margin-top:2rem" data-form data-subscribe data-interest="Assessment result: '+r.t.replace(/"/g,'')+'"><input type="email" name="email" placeholder="Email me updates and essays" aria-label="Your email" required><input type="hidden" name="assessment_result" value="'+r.t.replace(/"/g,'')+'"><button class="btn ghost" type="submit">Keep me posted</button><div class="msg" role="status" style="flex-basis:100%"></div></form>';
     h+='<button type="button" class="again" id="again">Take it again</button>';
     h+='<p class="q-note">A reflection tool, not a diagnosis or therapy. Your answers stay in your browser. Only your email is sent if you choose to share it. If you are in crisis or thinking about harming yourself, call or text 988 in the US, or contact local emergency services.</p></div>';

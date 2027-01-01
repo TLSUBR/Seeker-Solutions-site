@@ -66,7 +66,7 @@ footer{padding:2.5rem var(--g);color:var(--mute);font-size:.85rem;text-align:cen
 </section>
 
 <section id="start"><h2>See if it fits</h2>
-<p class="sub">Tell me a little about your property. I&rsquo;ll reply within a day to set up a 15-minute call.</p>
+<p class="sub">Tell me a little about your property. I&rsquo;ll reply within two business days to set up a 15-minute call.</p>
 <form id="cp" novalidate>
 <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
 <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
@@ -86,6 +86,6 @@ d._subject='Seeker Solutions: GM AI Co-Pilot inquiry';d._template='table';d.sour
 fetch('/api/subscribe',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({email:d.email,list:'inquiry',source:'copilot',interest:'GM AI Co-Pilot'})}).catch(function(){});
 m.textContent='Sending\u2026';
 fetch('https://formsubmit.co/ajax/2f448d6efaa4c681b17fa89801f209df',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-.then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thank you. I\u2019ll reply within a day.'})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thank you. I\u2019ll reply within two business days.'})
 .catch(function(){m.innerHTML='Couldn\u2019t send automatically. <a href="mailto:hello@seekersolutions.org?subject=GM%20AI%20Co-Pilot">Email hello@seekersolutions.org</a> instead.'})})})();
 </script></body></html>
